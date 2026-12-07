@@ -28,7 +28,7 @@ body {
     background-size: cover;
     background-position: center;
     z-index: -1;
-    filter: brightness(0.6) saturate(1.2);
+    filter: brightness(0.6) saturate(1.2) blur(2px);
 }
 
 /* --- Navigation Header --- */
@@ -553,6 +553,7 @@ footer {
     margin-top: 25px;
     width: 100%;
     padding: 25px;
+    box-sizing: border-box;
 }
 
 .project-card {
@@ -583,6 +584,7 @@ footer {
     color: #fff;
     font-size: 1.2rem;
     margin: 0;
+    width: 100%; /* Keeps title on top row so context badges align cleanly underneath */
 }
 
 .project-context {
@@ -596,6 +598,47 @@ footer {
     color: #cbd5e1;
     margin: 0;
     line-height: 1.6;
+}
+
+/* Optional Footer for Tech Stack Tags & GitHub Link */
+.project-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.project-tag {
+    font-size: 0.75rem;
+    font-family: 'Courier New', Courier, monospace;
+    color: #94a3b8;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.project-link {
+    font-size: 0.85rem;
+    font-family: 'Courier New', Courier, monospace;
+    color: #38bdf8;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.project-link:hover {
+    color: #7dd3fc;
+    transform: translateX(2px);
 }
 
 /* Responsive Overrides */
@@ -614,6 +657,7 @@ footer {
 @media (max-width: 500px) {
     .project-matrix {
         grid-template-columns: 1fr; /* Drops down to 1 item per row on mobile phones */
+        padding: 15px;
     }
 }
 
